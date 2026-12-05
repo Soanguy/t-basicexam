@@ -440,7 +440,7 @@ The example demonstrates both environment-based (\type{\startinlinechoice}) and 
 \subsection{question \& problem}
 
 \startbuffer
-\startquestion[start=1,option={n,packed,joinedup,nowhite},]
+\startquestion[nocontinue][start=1]
 This is the main part of the question.
 \stopquestion
 
@@ -538,7 +538,7 @@ This is the main part of the question.
 \startbuffer
 \setupquestion[showanswer=true,showpoint=true,point=1]
 \setupanswer  [showanswer=true,showpoint=true]
-\startquestion[start=1,option={n,packed,joinedup,nowhite},answer=aaa]
+\startquestion[nocontinue][start=1,answer=aaa]
 This is the main part of the question.
 \startanswer This is a detailed explanation of this topic.\stopanswer
 \stopquestion
@@ -649,7 +649,7 @@ This is the main part of the question.
   \indicator{Some Texts 2} 
 \stopmaterial
 
-\startquestion[start=1,option={n,packed,joinedup,nowhite}]
+\startquestion[nocontinue][start=1]
   \indicator{Some Texts 1}
   \choice{Some Texts,Some Texts,Some Texts,Some Texts}
 \stopquestion

@@ -7,7 +7,7 @@
 %D     subtitle=Memoir Ever,
 %D       author=商无辛(Shueng Mosan),
 %D         date=2024-6-1,
-%D    copyright=商无辛(Shueng Mosan),
+%D    copyright=商无辛(Shueng Mosan)\\start[a-zA-Z]+,
 %D      license=,
 %D          url=]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -264,7 +264,7 @@
 ]
 
 \definebar     [FillinText]
-\definecounter [currentexamorder] [way=bychapter]
+% \definecounter [currentexamorder] [way=bychapter]
 \ifdefined\s!memos\else
   \definecolor [transparentcolor] [r=0,g=1,b=1,t=0,a=normal]
   \definecolor [blue]        [x=2d69af]
@@ -686,7 +686,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %D \section{设置 question 环境}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\defcsname\??itemgroupfirst notcontinue\endcsname
+\defcsname\??itemgroupfirst nocontinue\endcsname
   {\c_strc_itemgroups_continue\conditionalfalse}
 
 \installnamespace{question}
@@ -819,7 +819,7 @@
   \enforced\let\directitemgroupparameter \strc_questions_directitemgroupparameter
   \enforced\let\resetitemgroupparameter  \strc_questions_resetitemgroupparameter
   \def\currentquestion{\currentitemgroup}%
-  \ifnum\currentitemlevel=\zerocount\iftrialtypesetting\else\incrementcounter[currentexamorder]\fi\fi
+  % \ifnum\currentitemlevel=\zerocount\iftrialtypesetting\else\incrementcounter[currentexamorder]\fi\fi
   \let\strc_itemgroups_tag_start_group_origin\strc_itemgroups_tag_start_group
   \let\strc_itemgroups_tag_start_group\Q_strc_itemgroups_tag_start_group
   \ifhastok={#options}%
@@ -827,6 +827,7 @@
   \else
     \startitemgroup[#category][#options][#settings]%
   \fi
+  \xdef\be@prev_question_counter{itemgroup:\currentparentitemgroup}%
   \edef\p_class{\questionparameter\c!class}%
   \edef\p_itemclass{\questionparameter{itemclass}}%
   \edef\currentitemreference{\questionparameter\c!reference}%
@@ -941,9 +942,9 @@
   \c!numberconversion=tabularnumbers,
   \c!option={n,packed,joinedup,continue},]
 
-\setupquestion[question][1]% 重要变更，我们直接修改了计数。使之默认情况下就自动递增
-  [\c!start=\rawcountervalue[currentexamorder],
-   \c!option={n,packed,joinedup},]
+% \setupquestion[question][1]% 重要变更，我们直接修改了计数。使之默认情况下就自动递增
+%   [\c!start=\rawcountervalue[currentexamorder],
+%    \c!option={n,packed,joinedup},]
 
 \setupquestion[question][2,3]
   [\c!left=\__CapLparen,\c!lefttext=\__CapLparen,
@@ -1004,7 +1005,7 @@
    \c!totalanswer=\examtexts{writing},% totalanswer 会覆盖 answer
   ]
 
-\setupquestion[writing][1][start=\rawcountervalue[currentexamorder]]
+% \setupquestion[writing][1][start=\rawcountervalue[currentexamorder]]
 
 \setupquestion[writing][2,3]
   [\c!left=\__CapLparen,\c!lefttext=\__CapLparen,
@@ -1291,7 +1292,7 @@
     \cdef\currentsolution{#1}%
     \edef\getsolutionbuffer{#3}%
     \ifdefined\SavedCurrentID\else\edef\SavedCurrentID{}\fi
-    \UnlimitedSaveSolutionID\SavedCurrentID
+    \ifnum\currentitemlevel=\zerocount\UnlimitedSaveSolutionID\SavedCurrentID\fi
     \setupcurrentsolution[#2]%
     \doiftrue\s!solution\c!showanswer  \mode_showanswertrue
     \doiftrue\s!solution\c!showpoint   \mode_showpointtrue
@@ -1304,7 +1305,6 @@
     \ifdone
       \solutionparameter\c!before
       \begingroup
-      \language[\solutionparameter\c!language]%
       \usesolutionstyleandcolor\c!style\c!color
       \usealignparameter\solutionparameter
       \edef\currentsolutionalternative{\solutionparameter\c!alternative}%
@@ -1326,8 +1326,6 @@
   {\begingroup
   \cdef\currentsolution{#1}%
   \setupcurrentsolution[#2]%
-  \ifdefined\SavedCurrentID\else\edef\SavedCurrentID{}\fi
-  \UnlimitedSaveSolutionID\SavedCurrentID
   \grabbufferdatadirect% {\s!solution:\currentsolution}%
     {\s!solution}% unnested, as before
     {\e!start\currentsolution}%
@@ -1342,11 +1340,12 @@
   \ifmode_showanswer  \donetrue\fi
   \ifmode_showpoint   \donetrue\fi
   \ifmode_showsolution\donetrue\fi
+  \ifdefined\SavedCurrentID\else\edef\SavedCurrentID{}\fi
+  \ifnum\currentitemlevel=\zerocount\UnlimitedSaveSolutionID\SavedCurrentID\fi
   \ifdone
     \leftskip0pt\relax\rightskip\leftskip\relax
     \solutionparameter\c!before
     \begingroup
-    \language[\solutionparameter\c!language]%
     \usesolutionstyleandcolor\c!style\c!color
     \usealignparameter\solutionparameter
     \edef\currentsolutionalternative{\solutionparameter\c!alternative}%
@@ -1410,7 +1409,7 @@
   \c!pointcolor=\solutionparameter\c!color,
   \c!answerstyle=\solutionparameter\c!style,
   \c!answercolor=\solutionparameter\c!color,
-  \c!style=,
+  % \c!style=,
   \c!before=\blank[quarterline]\leftskip1em\rightskip\leftskip\relax,
   \c!after=\blank[quarterline]\leftskip\zeropoint\rightskip\leftskip\relax,
   % \c!align=,
@@ -1419,7 +1418,6 @@
   \c!showsolution=\ifmode_showanswer true\fi,
   scriptcontent={\noindent\ssx\gray Write solution Here},
   \c!alternative=\s!default,
-  \c!language=\currentlanguage,
   ]
 
 \definesolution[solution]
@@ -2112,12 +2110,12 @@
   \iffirstargument\setupclose[#1]\fi
   \ctxlua{thirddata.basicexam.close_reset()}%
   \edef\p_continue{\closeparameter\c!continue}%
-  \scratchcounterone\rawcountervalue[currentexamorder]%抓取之前的题号
+  \scratchcounterone\rawsubcountervalue[\be@prev_question_counter][1]%抓取之前的题号
   % \c_closetest_temp   内部的序号
   \doiftrueelse\s!close\c!continue
-    {\c_closetest_temp\rawcountervalue[currentexamorder]}%
+    {\c_closetest_temp\scratchcounterone}%
     {\c_closetest_temp\zerocount}%
-  \incrementcounter[currentexamorder]%无论是否continue 都需要增加题号
+  \incrementcounter[\be@prev_question_counter]%无论是否continue 都需要增加题号
   \closeparameter\c!before
   \useclosestyleandcolor\c!style\c!color
   \begingroup}
@@ -2170,17 +2168,17 @@
       }% (3)
       \BasicExamPopLevel
     }\par% (2)
-    \doiftrue\s!close\c!continue{\incrementcounter[currentexamorder]}%
+    \doiftrue\s!close\c!continue{\incrementcounter[\be@prev_question_counter]}%
   }% (1)
-  \doiftrueelse\s!close\c!continue{\decrementcounter[currentexamorder]}{\UnlimitedPopLevel}%
+  \doiftrueelse\s!close\c!continue{\decrementcounter[\be@prev_question_counter]}{\UnlimitedPopLevel}%
 }
 
 \def\stopclose{%
-  \global\scratchcounterone\c_closetest_temp% 记录一次最后递增到的数值
+  \global\scratchcounterone\c_closetest_temp% 记录一次最后递增到的数值传递给 \placeclosechoice
   \endgroup
   \closeparameter\c!after
   \placeclosechoice
-  \endgroup}
+  \endgroup\scratchcounterone\zerocount}
 
 % -------------------------------------------------------------------
 % 全局配置的默认值
@@ -2357,7 +2355,8 @@
 
 \setupscore[
   % \c!left=,\c!right=,
-  % \c!before=,\c!after=,
+  % \c!before=,
+  \c!after=\par,
   \c!style=\ssa,
   \c!color=red,
   \c!inbetween=\filler[dotfill],%cdotfill sym symbol rule width space
@@ -3432,7 +3431,7 @@
 \definemode[teacher][keep]
 \definemode[student][keep]
 \definemode[check]  [keep]
-\definemode[random]  [keep]
+\definemode[random] [keep]
 \startmode[teacher]
   \mode_showpointtrue
   \mode_showanswertrue
