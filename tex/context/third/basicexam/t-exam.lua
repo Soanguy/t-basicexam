@@ -448,16 +448,16 @@ end
 ]]
 local function create_node(id, env_type, depth, parent)
   local node = {
-    id = id or "unknown", 
-    env_type = env_type or "unknown", 
+    id = id or "unknown",
+    env_type = env_type or "unknown",
     depth = depth, parent = parent,
-    children = {}, 
-    totalnumber = 0, 
-    totalpoint = 0, 
+    children = {},
+    totalnumber = 0,
+    totalpoint = 0,
     currentpoint = 0,
-    answer = "", 
-    order = "", 
-    is_leaf = false, 
+    answer = "",
+    order = "",
+    is_leaf = false,
     child_counter = 0,
     extra_data = {},
     number = id and (id:match("%-Q%-(%d+)") or id:match("Q%-(%d+)") or "") or "",
@@ -549,13 +549,13 @@ end
 ]]
 local function build_node_record(node)
   local data = {
-    id          = node.id, 
+    id          = node.id,
     env         = node.env_type,
-    depth       = node.depth, 
+    depth       = node.depth,
     order       = node.order or "",
     number      = node.number or "",
     answer      = get_node_answer(node),
-    point       = node.totalpoint, 
+    point       = node.totalpoint,
     totalnumber = node.totalnumber,
   }
   for k, v in pairs(node.extra_data) do data[k] = v end
@@ -709,7 +709,7 @@ function BEM.push_level(env_type)
   table.insert(BEM.level_stack, new_node)
 
   if new_node.depth == 1 then
-    BEM.partio_register(new_node.id) 
+    BEM.partio_register(new_node.id)
     -- 顶层题目：整条横线 + 题头
     report("info", "┌─%s", string.rep("─", 76))
     report("info", "▣ Q%s [%s]", new_node.order, env_type)
@@ -1307,7 +1307,7 @@ function BEM.partio_begin(uid)
   local chapter = get_current_chapter()
   BEM.partio_data_new[p_id] = {
     id           = p_id,
-    uid          = uid, 
+    uid          = uid,
     serial       = serial,
     chapter      = chapter,
     questionlist = {},
@@ -1335,7 +1335,7 @@ function BEM.save_partio_data()
     local p_point = 0
     local p_num = 0
     local p_leaves = 0
-    local id_list = {} 
+    local id_list = {}
 
     for _, qid in ipairs(p.questionlist) do
       local rec = BEM.data_new[qid]
@@ -1860,8 +1860,8 @@ local function render_grade_rows(rows, o)
       end
       context.bTD() context(string.format("%g", r.point)) context.eTD()
       if o.showscore then context.bTD() context.eTD() end -- 新增：留空
-      if o.showcum then 
-        context.bTD() context(string.format("%g", r.cum)) context.eTD() 
+      if o.showcum then
+        context.bTD() context(string.format("%g", r.cum)) context.eTD()
       end
       if o.showanswer then
         context.bTD() if o.mode_showanswer then context(r.answer) end context.eTD()
@@ -1869,7 +1869,7 @@ local function render_grade_rows(rows, o)
       context.eTR()
     else
       -- 【有子题】
-      local total_rows = #r.children + 1 
+      local total_rows = #r.children + 1
       for i, sub in ipairs(r.children) do
         context.bTR()
         if i == 1 then
@@ -1878,8 +1878,8 @@ local function render_grade_rows(rows, o)
         context.bTD() context(sub.order) context.eTD()
         context.bTD() context(string.format("%g", sub.point)) context.eTD()
         if o.showscore then context.bTD() context.eTD() end -- 新增：子题留空
-        if o.showcum then 
-          context.bTD() context(string.format("%g", sub.cum)) context.eTD() 
+        if o.showcum then
+          context.bTD() context(string.format("%g", sub.cum)) context.eTD()
         end
         if o.showanswer then
           context.bTD() if o.mode_showanswer then context(sub.answer) end context.eTD()
@@ -1892,8 +1892,8 @@ local function render_grade_rows(rows, o)
       context.bTD() context(o.alllabel) context.eTD()
       context.bTD() context(string.format("%g", r.point)) context.eTD()
       if o.showscore then context.bTD() context.eTD() end -- 新增：all 行留空
-      if o.showcum then 
-        context.bTD() context(string.format("%g", r.cum)) context.eTD() 
+      if o.showcum then
+        context.bTD() context(string.format("%g", r.cum)) context.eTD()
       end
       if o.showanswer then
         context.bTD() if o.mode_showanswer then context(r.answer) end context.eTD()
@@ -1923,7 +1923,7 @@ local function render_grade_rows(rows, o)
     -- 原生 TableFoot 包裹
     context("\\bTABLEfoot")
     context("\\bTR") -- 干干净净，不带任何硬编码样式
-    context.bTD({ nc = ncols }) 
+    context.bTD({ nc = ncols })
     
     -- 均分格子
     local nparts = #parts
@@ -2085,7 +2085,7 @@ local function render_grade_cols(rows, o)
     -- 原生 TableFoot 包裹
     context("\\bTABLEfoot")
     context("\\bTR")
-    context.bTD({ nc = ncols }) 
+    context.bTD({ nc = ncols })
     
     local nparts = #parts
     if nparts > 0 then
@@ -2113,12 +2113,12 @@ local function render_grade_list(rows, o)
     if o.showcum then
       context("(" .. string.format("%g", r.point) .. " 分) ")
     end
-    if o.showscore then 
+    if o.showscore then
       context(o.head_score .."[\\kern 2em] ") -- 新增：划线或留白
     end
     if o.showanswer then
-        if o.mode_showanswer then 
-          context(r.answer) 
+        if o.mode_showanswer then
+          context(r.answer)
         else
           context(o.head_answer .."[\\kern 2em] ")
         end
@@ -2131,11 +2131,11 @@ local function render_grade_list(rows, o)
         context("\\noindent\\hskip 2em ")
         context(sub.order .. ". ")
         context("(" .. string.format("%g", sub.point) .. " 分) ")
-        if o.showscore then 
+        if o.showscore then
           context(o.head_score .."[\\kern 2em] ") -- 新增：划线或留白
         end
-        if o.mode_showanswer then 
-          context(sub.answer) 
+        if o.mode_showanswer then
+          context(sub.answer)
         else
           context(o.head_answer .."[\\kern 2em] ")
         end
@@ -2257,7 +2257,7 @@ function BEM.typegrade_render()
     head_point      = get_p("pointlabel",  "分数"),
     head_cum        = get_p("cumlabel",    "累计"),
     head_answer     = get_p("answerlabel", "答案"),
-    head_score      = get_p("scorelabel",  "得分"), 
+    head_score      = get_p("scorelabel",  "得分"),
     head_total      = get_p("totallabel", "总分"),
     head_reviewer   = get_p("reviewerlabel", "阅卷人"),
     head_checker    = get_p("checkerlabel", "复核人"),
@@ -2321,7 +2321,7 @@ BEM.load_data()
 BEM.init_tree()
 
 -- =====================================================================
--- 4. choice 
+-- 4. choice
 -- =====================================================================
 
 local bem_choice_serial = 0
@@ -2614,7 +2614,7 @@ end
 
 local close_data = { items = {}, current = 0 }
 
-function BEM.close_reset() 
+function BEM.close_reset()
   close_data.items = {}
   close_data.current = 0
 end

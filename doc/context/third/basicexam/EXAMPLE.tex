@@ -1,4 +1,4 @@
-\usemodule[memos]
+\usemodule[basichan]
 \usemodule[basicexam][mode=teacher,layout=twoup]
 \defineenumeration[Theorem]
   [alternative=serried,
@@ -67,6 +67,7 @@
 \resetuserpagenumber
 
 \makepapertitle[papertitles][subject=数语学科]
+\partio[1]
 
 \setupfillin[n=20]
 % 1.
@@ -298,6 +299,7 @@
 
 
 \makepapertitle[papertitles][subject=日语学科]
+\partio[2]
 
 \ego{}
 
@@ -1024,6 +1026,7 @@
 
 \setupindenting[yes,medium]
 \makepapertitle[papertitles][subject=英语学科]
+\partio[3]
 
 \ego{听力（共两节，满分30分）}
 做题时，先将答案标在试卷上。录音内容结束后，你将有两分钟的时间将试卷上的答案转涂到答题纸上。
@@ -1589,6 +1592,14 @@ Four days later, when I was back in Vienna, I called Gunter as promised. He pick
 
 
 \chapter{Answer List}
+
+\enableexammode[answer]
+
+\typegrade[partios=1, showanswer=yes, maxcols=20]
+
+\typegrade[partios=2, showanswer=yes, maxcols=20]
+
+\typegrade[partios=3, showanswer=yes, maxcols=20]
 
 \stoptext
 

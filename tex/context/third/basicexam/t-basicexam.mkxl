@@ -265,7 +265,7 @@
 
 \definebar     [FillinText]
 % \definecounter [currentexamorder] [way=bychapter]
-\ifdefined\s!memos\else
+\ifdefined\s!basichan\else
   \definecolor [transparentcolor] [r=0,g=1,b=1,t=0,a=normal]
   \definecolor [blue]        [x=2d69af]
   \definecolor [paleblue]    [x=eff9ff]  \definecolor [softblue]    [x=b9e6ff]  \definecolor [lightblue]   [x=6cc3f0]
@@ -2315,6 +2315,7 @@
    recorderlabel=登分人,
    alllabel=all,% 当展开子题时，汇总那一行/列的表头文字（如：all，或者“合计”、“总计”）。
    tablesetup=,% 直接填入 \setupTABLE 代码来控制表格样式。
+   maxcols=20,
    before=,% 表格排版前插入的代码，如 \blank[halfline]
    after=]% 表格排版后插入的代码，如 \blank[line]
 
@@ -2323,7 +2324,7 @@
   \edef\currentgrade{#1}%
   \ifparameter#2\or\setupcurrentgrade[#2]\fi
   \gradeparameter{before}%
-  \ctxlua{thirddata.basicexam.typegrade_render()}% 干干净净，什么都不用传
+  \unprotect\ctxlua{thirddata.basicexam.typegrade_render()}\protect
   \gradeparameter{after}%
   \endgroup\par}
 
